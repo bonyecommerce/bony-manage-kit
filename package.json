@@ -21,7 +21,8 @@
     "test": "vitest run",
     "lint": "eslint .",
     "build": "tsup",
-    "pack:check": "pnpm build && pnpm pack --dry-run",
+    "prepare": "pnpm build",
+    "pack:check": "pnpm build && pnpm pack --pack-destination /tmp",
     "docs:check": "node scripts/check-docs.mjs"
   },
   "publishConfig": {"access": "public"},

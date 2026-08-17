@@ -12,6 +12,31 @@ The package supports Node.js `>=18.17` and is published with both ESM and Common
 pnpm add @bony/manage-kit
 ```
 
+### Install from GitHub
+
+For an internal app or a package that has not been published to npm, install a tagged GitHub revision:
+
+```bash
+pnpm add github:YOUR_ORG/bony-manage-kit#v0.1.0
+```
+
+The package includes a `prepare` script that builds `dist/` when it is installed from the Git repository. Pin applications to a tag instead of `main` so dependency updates are intentional.
+
+For production deployments, a GitHub Release tarball is more reproducible:
+
+```bash
+pnpm build
+pnpm pack --pack-destination /tmp
+```
+
+Upload the generated `bony-manage-kit-0.1.0.tgz` to the `v0.1.0` GitHub Release, then install it from the release asset URL:
+
+```bash
+pnpm add https://github.com/YOUR_ORG/bony-manage-kit/releases/download/v0.1.0/bony-manage-kit-0.1.0.tgz
+```
+
+For a private repository, configure SSH access or a GitHub token in the consuming app’s CI environment. Never commit that credential or the bridge secret.
+
 Set these server-only environment variables:
 
 ```text
